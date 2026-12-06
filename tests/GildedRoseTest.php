@@ -15,23 +15,12 @@ use PHPUnit\Framework\TestCase;
 class GildedRoseTest extends TestCase
 {
     private const AGED_BRIE = 'Aged Brie';
+
     private const SULFURAS = 'Sulfuras, Hand of Ragnaros';
+
     private const BACKSTAGE = 'Backstage passes to a TAFKAL80ETC concert';
+
     private const NORMAL = '+5 Dexterity Vest';
-
-    private function updateOnce(string $name, int $sellIn, int $quality): Item
-    {
-        $item = new Item($name, $sellIn, $quality);
-        (new GildedRose([$item]))->updateQuality();
-
-        return $item;
-    }
-
-    private function assertState(Item $item, int $expectedSellIn, int $expectedQuality): void
-    {
-        self::assertSame($expectedSellIn, $item->sellIn, 'sellIn');
-        self::assertSame($expectedQuality, $item->quality, 'quality');
-    }
 
     // --- Normal item ---
 
@@ -163,5 +152,19 @@ class GildedRoseTest extends TestCase
         (new GildedRose([]))->updateQuality();
 
         $this->addToAssertionCount(1);
+    }
+
+    private function updateOnce(string $name, int $sellIn, int $quality): Item
+    {
+        $item = new Item($name, $sellIn, $quality);
+        (new GildedRose([$item]))->updateQuality();
+
+        return $item;
+    }
+
+    private function assertState(Item $item, int $expectedSellIn, int $expectedQuality): void
+    {
+        self::assertSame($expectedSellIn, $item->sellIn, 'sellIn');
+        self::assertSame($expectedQuality, $item->quality, 'quality');
     }
 }
