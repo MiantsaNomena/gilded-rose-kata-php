@@ -181,6 +181,37 @@ class GildedRoseTest extends TestCase
         $this->addToAssertionCount(1);
     }
 
+    // --- Invalid input ---
+
+    public function testNullInventoryIsRejected(): void
+    {
+        /** @var mixed $items */
+        $items = null;
+
+        $this->expectException(\TypeError::class);
+
+        // @phpstan-ignore-next-line
+        new GildedRose($items);
+    }
+
+    public function testNullItemIsRejected(): void
+    {
+        /** @var Item[] $items */
+        $items = [null];
+
+        $this->expectException(\TypeError::class);
+
+        (new GildedRose($items))->updateQuality();
+    }
+
+    public function testItemWithoutNameIsRejected(): void
+    {
+        $this->expectException(\TypeError::class);
+
+        // @phpstan-ignore-next-line
+        new Item(null, 5, 10);
+    }
+
     private function updateOnce(string $name, int $sellIn, int $quality): Item
     {
         $item = new Item($name, $sellIn, $quality);
